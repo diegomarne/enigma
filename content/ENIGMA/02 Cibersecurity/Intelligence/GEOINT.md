@@ -164,7 +164,6 @@ Sus principales funciones son:
 - Evolución anual: Comparar la trayectoria solar durante distintas épocas del año.
 
 
-
 # Bellingcat Shadow Finder
 Gratuita y de código abierto. Permite introducir la altura de un objeto, la longitud de su sombra y una fecha/hora conocidas para calcular zonas geográficas compatibles con esa geometría solar.
 

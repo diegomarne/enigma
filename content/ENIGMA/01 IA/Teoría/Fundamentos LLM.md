@@ -50,7 +50,7 @@ Son las unidades en las que un **tokenizador** divide el texto para que un model
 
 Antes de entrenar el modelo los desarrolladores preparan un **sistema de tokenización** que determina cómo se divide el texto en tokens antes de introducirlo en el modelo. Este puede dividr cada palabra en un token pero también podría dividir alguna palabra en varias partes (p.ej: palabra poco frecuente) o alguna frase en un token (p.ej: frase muy frecuente). Para construirlo, se utilizan grandes cantidades de texto que permiten identificar las combinaciones de caracteres y palabras más frecuentes. El resultado es la construcción de un vocabulario de tokens que posteriormente utilizará el modelo.
 
-💭 *Si yo todos los días le digo a un modelo "Buenos días, proporcioname una guía rápida de como utilizar makdown que me sirva como referencia para estilizar rapidamente los documentos con los que trabajo." ¿el tokenizador podría acabar convirtiendlo en un token?*
+💭 *Si yo todos los días le digo a un modelo "Buenos días, proporcioname una guía rápida de makdown para tenerla como referencia y estilizar rápidamente los documentos con los que trabajo." ¿el tokenizador podría acabar convirtiendlo en un token?*
 Respuesta de la IA: El **tokenizador** no suele aprender durante las conversaciones. Su vocabulario se establece previamente al entrenamiento y permanece fijo durante el uso normal del modelo. Repetir una frase no hace que necesite menos tokens en futuras interacciones.
 
 #### Tipos de tokens
@@ -60,11 +60,13 @@ A la hora de utilizar un modelo hay que distinguir entre tres tipos de tokens:
 - **Tokens de salida visibles**: los que forman la respuesta que recibes.
 
 ### Temperatura
-Parámetro que controla el grado de aleatoriedad (o creatividad) en la selección de los siguientes tokens. Un valor bajo genera respuestas predecible y uno alto, más variadas.
+Parámetro que controla el grado de **aleatoriedad** (o creatividad) en la selección de los siguientes tokens. Un valor bajo genera respuestas **predecible** y uno alto, más **variadas**.
 
 La temperatura es un parámetro de [[#Inferencia]], es decir, afecta a cómo genera respuestas un modelo ya entrenado, no a cómo aprende durante su entrenamiento.
 
-Aclaración: No todos los modelos ni plataformas permiten modificar este parámetro. Algunos pueden configurarse mediante API o herramientas de ejecución local cuando el modelo lo admite. No está directamente relacionado con que el modelo sea open weight.
+Su **rango** permitido depende del modelo y del motor de inferencia.
+
+ ❗️No todos los modelos ni plataformas permiten modificar este parámetro. Algunos pueden configurarse mediante API o herramientas de ejecución local cuando el modelo lo admite. No está directamente relacionado con que el modelo sea open weight.
 
 
 
@@ -155,7 +157,41 @@ No podemos eliminarlas completamente pero si reducir su probabilidad:
 ### Open weight
 Modelo de IA cuyos pesos pesos ([[#Parámetros]] numéricos aprendidos durante el entrenamiento) están disponibles públicamente para que terceros puedan descargarlos y utilizarlos, según su licencia.
 
-Estos modelos permiten adaptarse a necesidades específicas por ejemplo mediante [[GLOSARIO#Fine-tuning|fine-tunning]]  
+Estos modelos permiten adaptarse a necesidades específicas por ejemplo mediante [[Glosario#Fine-tuning|fine-tunning]]  
 
 ###### Open Weight ≠  Open Source
 Que los pesos estén disponibles no significa que también se publiquen el código de entrenamiento, los datos utilizados para entrenar el modelo o toda la información necesaria para reproducir su entrenamiento.
+
+
+## Cuantización
+Es una técnica que reduce la precisión numérica con la que se almacenan los pesos de un modelo de IA.
+
+- Reduce el tamaño del modelo en disco
+- Reduce la RAM necesaria para ejecutarlo
+- En determinadas condiciones, mejora la velocidad de inferencia.
+
+##### Principales formatos
+
+| Formato | Bits aprox. | Característica                     |
+| ------- | ----------- | ---------------------------------- |
+| BF16    | 16          | Alta precisión                     |
+| Q8_0    | 8           | Muy buena calidad                  |
+| Q6_K    | 6           | Buen equilibrio                    |
+| Q5_K_M  | 5           | Equilibrio entre calidad y memoria |
+| Q4_K_M  | 4           | Menor consumo de memoria           |
+
+Normalmente el modelo **se distribuye inicialmente con una precisión BF16 o FP16** y con la cuantización se puede crear una versión comprimida de este. **Cuanta más compresión, mayor puede ser la perdida de precisión** y calidad de las respuestas.
+
+La cuantización **no afecta a la memoria y el contexto de ejecución**. Solamente al archivo descargado y los pesos cargados en memoria.
+
+💭 Metaforicamente sería como en lugar de tener un libro, tener una versión reducida, el resumen o unos apuntes. A medida que se reduce puede haber riesgo de perder información. 
+
+Por ejemplo, en el [modelo K2-Horizon](https://ollama.com/ifm/k2-horizon) en Ollama los propios desarrolladores dicen:
+> *Los tamaños más pequeños utilizan por defecto q8_0, ya que la cuantificación de 4 bits les supone una pérdida de calidad notable; para 7b y superiores, q4_K_M obtiene en nuestras evaluaciones una puntuación muy cercana a la de bf16.*
+
+Una conclusión práctica seria:
+- No se debe buscar siempre la cuantización más alta.
+    
+- Tampoco el modelo más grande.
+    
+- Debo encontrar el equilibrio entre calidad, velocidad y memoria disponible.
