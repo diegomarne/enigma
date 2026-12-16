@@ -2,20 +2,20 @@
 title: ENIGMA
 ---
 
->	*We may hope that machines will eventually compete with men in all purely intellectual fields.*
->	— Alan Turing, **Computing Machinery and Intelligence** (1950)
+Una máquina diseñada para ocultar secretos y un desafío que puso a prueba la inteligencia humana durante la segunda guerra mundial. 
 
-## ENIGMA
-Una máquina que fue diseñada para ocultar secretos y un desafío que puso a prueba la inteligencia humana. 
+Su complejidad y sus infinitas combinaciones convirtieron a Enigma en un desafío para quienes intentaban descifrar sus mensajes. Un sistema de comunicación diseñado para ocultar información que, finalmente, pudo ser descifrado gracias al ingenio y la inteligencia humana. 
 
-Décadas después, la inteligencia sigue estando en el centro de otra revolución: esta vez la "artificial". Cambian las herramientas, evolucionan los desafíos, pero permanece la misma esencia: **comprender, descifrar y descubrir**.
+Hoy, la inteligencia está en el centro de una nueva revolución. Cambian las herramientas y los desafíos, pero permanece la misma necesidad: **comprender, descifrar y descubrir**. Pero esta vez, el enigma no son solo las máquinas, sino en el futuro que estamos creando.
 
-**ENIGMA** es mi espacio para sumergirme a explorar los desconocido. Un lugar donde experimentar con **inteligencia artificial,** explorar el mundo de la **ciberseguridad** y compartir lo que voy aprendiendo por el camino. No voy a descubrir todas las respuestas, tampoco lo pretendo, solo tengo curiosidad por aprender lo que todavía no entiendo.
+Cada nuevo avance amplía las fronteras de lo posible, reduciendo lo imposible. Sus aplicaciones y capacidades parecen multiplicarse día tras día, mientras sus límites siguen siendo una incógnita. ¿somos capaces de imaginar lo que viene o apenas estamos empezando a descubrirlo?
 
-Las máquinas pueden aprender a pensar. Nosotros nunca deberíamos dejar de hacerlo.
+**ENIGMA** es un espacio donde explorar lo desconocido, experimentar con la  **inteligencia artificial** y abordar el mundo de la **ciberseguridad**. Un viaje a través de la curiosidad.
+
+Las máquinas han aprendido a pensar. Nosotros nunca deberíamos dejar de hacerlo.
 
 ---
 
-###### Portfolio técnico y laboratorio personal de IA y ciberseguridad
+###### Portfolio técnico y laboratorio personal 
 
-Proyecto personal de investigación y documentación técnica sobre inteligencia artificial, desarrollo de software y ciberseguridad. Exploración de modelos, agentes, flujos de trabajo, herramientas, experimentos prácticos. Todo documentado mediante Obsidian.
+Proyecto personal de investigación y documentación técnica sobre inteligencia artificial, desarrollo de software y ciberseguridad. Exploración de modelos, agentes, flujos de trabajo, herramientas, experimentos prácticos... Proyecto hecho con Obsidian y Quartz.
