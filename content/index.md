@@ -1,5 +1,5 @@
 ---
-title: Welcome to Quartz
+title: ENIGMA
 ---
 
 >*We may hope that machines will eventually compete with men in all purely intellectual fields.*
