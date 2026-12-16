@@ -238,10 +238,38 @@ La plantilla utiliza `$ARGUMENTS` para recibir la descripción de la funcionalid
 
 
 ## [Skills](https://opencode.ai/es/docs/skills/)
-En OpenCode las [[Agentes#Skills|skills]] pueden cargarse bajo demanda en lugar de incluirlas todas en el contexto desde el principio.
 
+### Crear una skill
 Las skills pueden guardarse a nivel de proyecto en `.opencode/skills`, `.claude/skills`, o `.agents/skills`.
 
+Ejemplo de una skill que prepara una git release `.opencode/skills/git-release/SKILL.md`
+```
+---
+name: Git Release
+description: Prepare release notes, version bumps, and GitHub releases
+---
+
+## Workflow
+
+1. Read `references/release-policy.md`.
+2. Summarize merged changes since the previous tag.
+3. Propose the version bump before changing files.
+4. Run `scripts/changelog.ts` only after the user approves the version.
+```
+
+### Frontmatter de una skill
+El archivo **`SKILL.md`** puede contener los siguientes metadatos:
+
+| Field                          | Behavior                                                                                                                                                                          |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`                         | Display name; defaults to the path-derived ID                                                                                                                                     |
+| `description`                  | Permite al modelo entender para qué sirve la skill y cuándo puede ser relevante. **Sin una descripción, puede que no se descubra la skill** correctamente para su uso automático. |
+| `metadata.opencode/autoinvoke` | Set to `false` to omit the skill from the model’s available list                                                                                                                  |
+| `disable-model-invocation`     | Set to `true` for the same effect as `opencode/autoinvoke: false`                                                                                                                 |
+
+- ❗️OpenCode utiliza el **ID de la ruta** para identificar la skill, **no el nombre descriptivo** `name` de los metadatos.
+
+### Estructura de carpeta de una skill
 Dentro de una de estas carpetas la carpeta de una `skill` puede tener esta **estructura**:
 ```
 skill-id/             # Required: no pienses en un id numérico     
@@ -258,11 +286,9 @@ skill-id/             # Required: no pienses en un id numérico
 - **La búsqueda se detiene a seis directorios** por debajo de la raíz del código fuente.
 
 ### Cómo utilizar las skills
-Las skills pueden utilizarse con un comando desde OpenCode console pero también nuestro agente va a saber que dispone de estas skills y puede optar por utilizarlas de forma autónoma.
+En OpenCode las [[Agentes#Skills|skills]] pueden cargarse bajo demanda en lugar de incluirlas todas en el contexto desde el principio.
 
-El archivo **`SKILL.md`** contiene unos metadatos (`name` y `description` como mínimo) y las instrucciones de la habilidad. 
-- ❗️OpenCode utiliza el **ID de la ruta** para identificar la skill, **no el nombre descriptivo** `name` de los metadatos.
-- `description` permite al modelo entender para qué sirve la skill y cuándo puede ser relevante. Sin una descripción, puede que no se descubra correctamente para su uso automático.
+Las skills pueden utilizarse con un comando desde OpenCode console pero también nuestro agente va a saber que dispone de estas skills y puede optar por utilizarlas de forma autónoma.
 
 OpenCode puede descubrir skills globales, del proyecto y de otras herramientas compatibles. Las ubicaciones tienen un [orden de precedencia](https://opencode.ai/docs/skills/#precedence): las posteriores pueden sobrescribir las anteriores si comparten identificador. El campo `name` debe ser único, salvo que se quiera sobrescribir una skill existente.
 
@@ -293,7 +319,7 @@ También puedes solicitar una skill directamente en tu prompt `@skill-id`
 - Las skills en archivos Markdown independientes no proporcionan esa lista.
 
 
-### Añadir directorios y catálogos externos
+### Añadir directorios y catálogos externos de skills
 
 Puedes añadir ubicaciones adicionales de skills mediante el array `skills` en `opencode.json`
 

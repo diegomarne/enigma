@@ -65,7 +65,7 @@ Puntos en contra principales
 
 
 
-## Skills
+## Skills.hs
 
 ### [skills.hs]([https://www.skills.sh](https://www.skills.sh))
 **skills.sh** es un directorio de skills para agentes de IA, creado por Vercel. Permite descubrir, explorar e instalar habilidades creadas por la comunidad para ampliar las capacidades de los agentes.

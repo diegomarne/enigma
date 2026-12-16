@@ -51,15 +51,17 @@ Al desarrollar casos de uso para este proyecto he descubierto algunas cosas sobr
 
 **Cómo debería hacerlo:** Mantener unas instrucciones generales con lo imprescindible y separar las instrucciones especializadas en archivos ([[OpenCode#[Comandos](https //opencode.ai/docs/commands/)|commands]],[[OpenCode#[Skills](https //opencode.ai/es/docs/skills/)|skills]]) que se consulten cuando sean necesarios. También organizar la información en archivos específicos en lugar de uno grande con todo para que el agente pueda consultar los detalles relevantes según el tipo de oportunidad, sin tener que cargar siempre todo. Por ejemplo en lugar de tener un solo archivo de todos los conocimientos, subdividirlo y crear una carpeta con conocimientos específicos (`grant-writing.md`, `regulatory-compliance.md`, `risk-management.md`, `quality-assurance.md`, `social-impact-measurement.md`). Desde el agents indicar al agente que tipo de conocimiento contiene cada archivo para que sepa cual leer cuando la oportunidad lo demande. 
 
-💬 Redactando este texto me ha venido a la cabeza el principio SOLID de programación. 
+💡 **Nota: Dividir archivos no reduce automáticamente el consumo de tokens.**
+Si el agente termina leyendo todos los documentos en cada análisis, probablemente consumirá lo mismo o incluso algo más debido a las instrucciones adicionales. El ahorro aparece cuando se produce una consulta selectiva.
 
-Aunque SOLID fue pensado para el diseño de sw orientado a objetos, principios como la responsabilidad única, la modularidad y la separación de responsabilidades son perfectamente trasladables a este contexto.
+#### Recuerdos de SOLID
+Redactando este texto me ha venido a la cabeza el principio SOLID de programación, aunque este fue pensado para el diseño orientado a objetos, principios como la responsabilidad única, la modularidad y la separación de responsabilidades son perfectamente trasladables a este contexto.
 
-Aplicar estos principios permite construir proyectos más organizados, eficientes y fáciles de mantener. Cada archivo, comando o skill debería tener una finalidad clara y evitar asumir responsabilidades que corresponden a otros componentes. De lo contrario, podemos acabar con archivos demasiado grandes, mal estructurados, información duplicada, instrucciones contradictorias y una arquitectura difícil de comprender y mantener.
+Aplicar estos principios me permitirá construir proyectos organizados, eficientes y fáciles de mantener. Cada archivo, comando o skill debe tener una finalidad clara y evitar asumir responsabilidades ajenas. De lo contrario, puedo acabar con archivos demasiado grandes, mal estructurados, información duplicada, instrucciones contradictorias y una arquitectura difícil de comprender y mantener.
 
 Además, si el contexto de la gente tiene constantemente demasiada información, se puede incrementar el consumo de tokens y dificultar que este identifique qué instrucciones y conocimientos son realmente relevantes para la tarea que se está realizando.
 
-🧙🏻‍♂️ Cada agente debe disponer de la información adecuada en el momento oportuno.
+🧙🏻‍♂️ Cada agente debe disponer de **la información adecuada en el momento oportuno**.
 
 ### 3. Evitar que el agente entre en ciclos interminables de corrección
 
