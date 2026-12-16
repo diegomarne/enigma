@@ -2,8 +2,8 @@
 title: ENIGMA
 ---
 
->*We may hope that machines will eventually compete with men in all purely intellectual fields.*
->— Alan Turing, **Computing Machinery and Intelligence** (1950)
+>	*We may hope that machines will eventually compete with men in all purely intellectual fields.*
+>	— Alan Turing, **Computing Machinery and Intelligence** (1950)
 
 ## ENIGMA
 Una máquina que fue diseñada para ocultar secretos y un desafío que puso a prueba la inteligencia humana. 
